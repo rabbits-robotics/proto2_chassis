@@ -58,7 +58,6 @@ char printf_buf[100];
 rabcl::Info robot_data;
 rabcl::JGA25_370* right_motor;
 rabcl::JGA25_370* left_motor;
-rabcl::OmniDrive omni_drive(0.06, 0.28);
 
 /* USER CODE END PV */
 
@@ -95,11 +94,8 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
     {
       control_count = 0;
       double chassis_vel[4];
-      omni_drive.CalcVel(
-        robot_data.chassis_vel_x_, robot_data.chassis_vel_y_, robot_data.chassis_vel_z_,
-        chassis_vel[0], chassis_vel[1], chassis_vel[2], chassis_vel[3]);
-      right_motor->SetCmdVel(chassis_vel[2]);
-      left_motor->SetCmdVel(chassis_vel[3]);
+      right_motor->SetCmdValue(robot_data.back_right_vel_cmd_);
+      left_motor->SetCmdValue(robot_data.back_left_vel_cmd_);
 
       int16_t output;
 
@@ -178,8 +174,8 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-  right_motor = new rabcl::JGA25_370(1000 - 1, 34.0);
-  left_motor = new rabcl::JGA25_370(1000 - 1, 34.0);
+  right_motor = new rabcl::JGA25_370(1000 - 1, 34.0, 1);
+  left_motor = new rabcl::JGA25_370(1000 - 1, 34.0, 1);
 
   /* USER CODE END 1 */
 
